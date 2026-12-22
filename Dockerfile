@@ -22,9 +22,7 @@ FROM eclipse-temurin:25-jre
 USER root
 
 # Create non-root application user
-RUN groupadd --system --gid 1000 appgroup \
-    && useradd --system --uid 1000 --gid 1000 \
-       --no-create-home appuser
+RUN useradd --system --uid 10001 --no-create-home appuser
 
 WORKDIR /
 
@@ -41,6 +39,6 @@ EXPOSE 8080
 EXPOSE 8081
 
 # Run as non-root user
-USER 1000:1000
+USER 10001
 
 ENTRYPOINT ["java", "-jar", "/application.jar", "--spring.config.additional-location=optional:file:/var/secrets/application-server.yaml", "--spring.profiles.active=server"]
