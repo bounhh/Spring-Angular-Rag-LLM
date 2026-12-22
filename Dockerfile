@@ -1,22 +1,19 @@
-
-# Build Spring Boot application
 FROM eclipse-temurin:25-jdk AS build
 
 WORKDIR /app
 
-# Copy Maven Wrapper
 COPY mvnw .
 COPY .mvn/ .mvn/
-
-# Copy project
 COPY pom.xml .
-COPY src ./src
+COPY src/ src/
 
-# Build application
 RUN chmod +x mvnw
+
+# Diagnostic: verify wrapper files exist
+RUN ls -la .mvn/wrapper/
+
 RUN ./mvnw -B clean package -DskipTests
 
-# Production runtime
 FROM eclipse-temurin:25-jre
 
 WORKDIR /app
