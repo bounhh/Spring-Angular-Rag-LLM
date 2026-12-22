@@ -38,7 +38,24 @@ jobs:
 
       - name: Verify Maven configuration
         run: |
+          echo "===== JAVA VERSION ====="
           java -version
+
+          echo "===== JAVA HOME ====="
+          echo "$JAVA_HOME"
+
+          echo "===== MAVEN DOWNLOAD TEST ====="
+          curl -fSL --retry 5 --retry-all-errors \
+            --retry-delay 5 \
+            --connect-timeout 20 \
+            -o /tmp/apache-maven.zip \
+            https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/3.9.11/apache-maven-3.9.11-bin.zip
+
+          echo "===== MAVEN ARCHIVE VALIDATION ====="
+          unzip -t /tmp/apache-maven.zip | tail -n 2
+
+          echo "===== MAVEN WRAPPER VERSION ====="
+          chmod +x ./mvnw
           ./mvnw --version
 
       # 4. Dependency analysis
