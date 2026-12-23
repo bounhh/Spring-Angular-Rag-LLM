@@ -2,7 +2,7 @@ FROM eclipse-temurin:25-jdk AS build
 
 WORKDIR /app
 
-COPY --from=build /app/target/*.jar app.jar
+COPY target/Spring-Angular-Rag-LLM-0.0.1-SNAPSHOT.jar app.jar
 
 EXPOSE 8080
 
